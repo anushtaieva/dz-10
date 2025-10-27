@@ -1,0 +1,73 @@
+.car{
+  display: block;
+  height: auto;
+  width: 290px;
+  position: relative;
+  float: right;
+  transition: 1s linear;
+  animation: carMove 10s linear infinite;
+}
+.wheel1{
+  bottom: -20%;
+  display: block;
+  height: auto;
+  position: absolute;
+  animation: wheelMove 3s linear infinite;
+}
+.wheel2{
+  position: absolute;
+  bottom: -20%;
+  right: 11%;
+  display: block;
+  height: auto;
+  animation: wheelMove 3s linear infinite;
+
+}
+.siren{
+  width: 30px;
+  height: 30px;
+  background-color: red;
+  position: absolute;
+  right: calc(50% - 15px);
+  border-radius: 30%;
+  top:-5px;
+  display: block;
+  z-index: -10;
+  animation: sirenMove 1s steps(1, end) infinite;
+}
+@keyframes carMove {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  45% {
+    transform: translateX(calc(-100vw + 290px)) scaleX(1);
+  }
+  50% {
+    transform: translateX(calc(-100vw + 290px)) scaleX(-1);
+  }
+  95% {
+    transform: translateX(0) scaleX(-1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+@keyframes wheelMove{
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+ @keyframes sirenMove{
+    0% {
+    background-color: red;
+  }
+  50% {
+    background-color: blue;
+  }
+  100% {
+    background-color: red;
+  }
+ }
